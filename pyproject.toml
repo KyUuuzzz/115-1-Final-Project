@@ -1,0 +1,17 @@
+[project]
+name = "115-1-finalproject-d1546657"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "KyUuuzzz", email = "d1546657@o365.fcu.edu.tw" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+115-1-finalproject-d1546657 = "115_1_finalproject_d1546657:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
