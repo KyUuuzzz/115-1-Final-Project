@@ -1,0 +1,9 @@
+WIFI_SSID = "YOUR_WIFI_SSID"
+WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+MQTT_BROKER = "YOUR_MQTT_BROKER"  
+MQTT_PORT = 1883                   
+MQTT_USER = ""                     
+MQTT_PASSWORD = ""                
+
+TOPIC_DHT = "fcu115iot/D1546657/dht"
+TOPIC_CMD = "fcu115iot/D1546657/cmd"
