@@ -1,0 +1,321 @@
+[
+    {
+        "id": "f634b667a40cdca5",
+        "type": "tab",
+        "label": "流程1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "cacb6d6d08d3e1fb",
+        "type": "mqtt in",
+        "z": "f634b667a40cdca5",
+        "name": "",
+        "topic": "D1546657/aita/esp32/dht11",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "275ddc72bc7cb910",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 120,
+        "wires": [
+            [
+                "cea9c3fa816e1845",
+                "4d9117466291caa9"
+            ]
+        ]
+    },
+    {
+        "id": "cea9c3fa816e1845",
+        "type": "debug",
+        "z": "f634b667a40cdca5",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "4d9117466291caa9",
+        "type": "json",
+        "z": "f634b667a40cdca5",
+        "name": "JSON",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 430,
+        "y": 300,
+        "wires": [
+            [
+                "24f87a72b08ad463",
+                "2b2f1929171a27bf"
+            ]
+        ]
+    },
+    {
+        "id": "24f87a72b08ad463",
+        "type": "function",
+        "z": "f634b667a40cdca5",
+        "name": "取出溫度",
+        "func": "var p = JSON.parse(msg.payload);\nmsg.payload = p.temp;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 220,
+        "wires": [
+            [
+                "b05ea8e40a8893eb",
+                "a44d907e9c75fa37"
+            ]
+        ]
+    },
+    {
+        "id": "2b2f1929171a27bf",
+        "type": "function",
+        "z": "f634b667a40cdca5",
+        "name": "取出濕度",
+        "func": "var p = JSON.parse(msg.payload);\nmsg.payload = p.hum;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 480,
+        "wires": [
+            [
+                "fccb02186585be7c",
+                "c1e307a0b226a41d"
+            ]
+        ]
+    },
+    {
+        "id": "b05ea8e40a8893eb",
+        "type": "ui_gauge",
+        "z": "f634b667a40cdca5",
+        "name": "",
+        "group": "3485693e53ab9765",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "temperature",
+        "label": "°C",
+        "format": "{{value|number:2}}°C",
+        "min": 0,
+        "max": "40",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "15",
+        "seg2": "25",
+        "diff": false,
+        "className": "",
+        "x": 850,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "a44d907e9c75fa37",
+        "type": "ui_chart",
+        "z": "f634b667a40cdca5",
+        "name": "",
+        "group": "3485693e53ab9765",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "temperature_chart",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "0",
+        "ymax": "40",
+        "removeOlder": "3",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 870,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fccb02186585be7c",
+        "type": "ui_gauge",
+        "z": "f634b667a40cdca5",
+        "name": "",
+        "group": "65553c69f709e714",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "humidity",
+        "label": "%",
+        "format": "{{value}}",
+        "min": "30",
+        "max": "100",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "50",
+        "seg2": "70",
+        "diff": false,
+        "className": "",
+        "x": 800,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "c1e307a0b226a41d",
+        "type": "ui_chart",
+        "z": "f634b667a40cdca5",
+        "name": "",
+        "group": "65553c69f709e714",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "label": "humidity_chart",
+        "chartType": "line",
+        "legend": "true",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "30",
+        "ymax": "100",
+        "removeOlder": "3",
+        "removeOlderPoints": "",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 860,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "275ddc72bc7cb910",
+        "type": "mqtt-broker",
+        "name": "MQTT_Test",
+        "broker": "mqtt.clearsky.idv.tw",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "D1546657/esp32/data/dht11",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3485693e53ab9765",
+        "type": "ui_group",
+        "name": "temperature",
+        "tab": "8f6f6728b577bd39",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "65553c69f709e714",
+        "type": "ui_group",
+        "name": "humidity",
+        "tab": "8f6f6728b577bd39",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "8f6f6728b577bd39",
+        "type": "ui_tab",
+        "name": "ESP32-dht11",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "fccd3ad901165736",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
