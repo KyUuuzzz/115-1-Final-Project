@@ -21,3 +21,5 @@
 6.安裝與執行步驟:git clone <GitHubRepo網址> -> uv sync-> uv run src/main.py -> 將 esp32/wifi_config.example.py 複製一份並重新命名為 wifi_config.py，並填入自身資訊->開啟 Thonny，將 esp32/wifi_config.py 與 esp32/main.py 一併存到 ESP32 開發板-> 啟動 Node-RED 並開啟編輯頁面->匯入flow.json->部署確認 mqtt in 節點下方顯示綠燈->瀏覽器前往 http://localhost:1880/ui，即可查看即時溫濕度儀表
 
 7.已知問題及未來工作:麵包板接點鬆動：插孔內金屬彈片彈性疲乏，線材輕微晃動易造成 `DHT11` 接觸不良並觸發 `[Errno 116] ETIMEDOUT` 讀取逾時。目前程式已透過 `try...except OSError` 略過異常讀值並等待2秒重試，避免主程式中斷 感測精度限制**：`DHT11` 僅輸出整數溫濕度值且反應速度有限，偵測細微環境變化時精細度較低
+
+8.參考資料與AI使用聲明:韌體重構與除錯、文件與簡報草稿
